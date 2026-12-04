@@ -1,0 +1,28 @@
+# Build outputs
+*.o
+*.obj
+*.hex
+*.bin
+*.elf
+*.map
+*.lst
+*.axf
+*.uvguix.*
+Objects/
+Listings/
+DebugConfig/
+MDK-ARM/Objects/
+MDK-ARM/Listings/
+
+# IDE settings
+.vscode/
+.idea/
+*.uvoptx
+*.uvprojx.bak
+*.ewp.bak
+*.bak
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
