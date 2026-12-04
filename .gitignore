@@ -17,7 +17,9 @@ MDK-ARM/Listings/
 # IDE settings
 .vscode/
 .idea/
+*.uvopt
 *.uvoptx
+*.uvgui.*
 *.uvprojx.bak
 *.ewp.bak
 *.bak
