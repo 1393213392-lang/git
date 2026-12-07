@@ -43,8 +43,8 @@ void delay_ms(unsigned int ms)
 void spi_write(unsigned char d)
 {
     unsigned char i;
-    for (i = 0; i < 8; i++) {
-        if (d & 0x80) SDA_PIN = 1; else SDA_PIN = 0;
+    for (i = 8; i; i--) {
+        SDA_PIN = d & 0x80;
         SCK_PIN = 0;
         SCK_PIN = 1;
         d <<= 1;
@@ -143,13 +143,7 @@ void draw_num(unsigned char x, unsigned char y, unsigned char v,
 /* ---------- 图形�?---------- */
 void draw_block(unsigned char id)
 {
-    unsigned char x = (id & 7) * CELL;
-    unsigned char y = (id >> 3) * CELL;
-    fill_rect(x + 1, y + 1, CELL - 2, CELL - 2, GREEN);
-    fill_rect(x + 1, y + 1, 2, 2, BLACK);
-    fill_rect(x + CELL - 3, y + 1, 2, 2, BLACK);
-    fill_rect(x + 1, y + CELL - 3, 2, 2, BLACK);
-    fill_rect(x + CELL - 3, y + CELL - 3, 2, 2, BLACK);
+    fill_rect((id & 7) * CELL + 1, (id >> 3) * CELL + 1, CELL - 2, CELL - 2, GREEN);
 }
 
 void draw_head(unsigned char id, unsigned char d)
@@ -174,8 +168,7 @@ void draw_apple(unsigned char id)
 /* ---------- 游戏内分数栏 ---------- */
 void draw_score(void)
 {
-    fill_rect(0, 128, 128, 32, BLACK);
-    fill_rect(40, 136, 10, 10, APPLE);
+    fill_rect(58, 132, 30, 18, BLACK);
     draw_num(60, 134, acnt, 3, WHITE);
 }
 
@@ -222,6 +215,7 @@ void init_game(void)
     dir = 1; lock = 0; dead = 0;
     acnt = 0;
     fill_rect(0, 0, 128, 160, BLACK);
+    fill_rect(36, 134, 12, 12, APPLE);
     draw_block(body[0]);
     draw_block(body[1]);
     draw_head(body[2], dir);
@@ -308,7 +302,7 @@ void main(void)
     while (1) {
         init_game();
         while (!dead) {
-            for (i = 0; i < 25; i++) {
+            for (i = 0; i < 16; i++) {
                 read_buttons();
                 delay_ms(10);
             }
